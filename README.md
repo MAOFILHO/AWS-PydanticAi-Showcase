@@ -572,6 +572,8 @@ flowchart LR
 
 ## Web App screenshots
 
+The images live in [`docs/screenshots/`](docs/screenshots/). To re-capture all 11, start the app with `make run`, then run `make screenshots` in a second terminal. It makes real OpenAI calls and overwrites the files in place.
+
 **Sign-in page (one static demo account)**
 
 <img src="docs/screenshots/01-sign-in.png" alt="Sign-in page (one static demo account)" width="100%" />
