@@ -397,18 +397,6 @@ Builds the production container image, pushes it to ECR, and executes a zero-dow
 | **Roll Service** | `aws ecs update-service` | Triggers `--force-new-deployment` on the target ECS service. |
 | **Stabilize** | `aws ecs wait services-stable` | Blocks until new Fargate task passes health checks and old task drains. |
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br>
-
-<img width="1418" height="672" alt="Screenshot 2026-08-02 at 10 04 01 AM" src="https://github.com/user-attachments/assets/ac4a43d6-10b6-4ecf-9779-f56c38afd573" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br>
-<img width="1401" height="699" alt="Screenshot 2026-08-02 at 10 04 27 AM" src="https://github.com/user-attachments/assets/962e0baf-28d0-4299-a14a-1aa4ef385e3e" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br>
-
 > **Technical Insight — ARM64 Cross-Compilation:**
 > The ECS task runs on ARM64/Graviton for ~20% lower Fargate compute costs, but default GitHub runners are x86_64. Standard `docker build` commands produce an amd64 image that crashes on startup (`exec format error`). Configuring QEMU and Buildx guarantees cross-architecture compatibility, while ECS rolling updates preserve live traffic on the healthy task until the new container stabilizes.
 
@@ -584,47 +572,51 @@ flowchart LR
 
 ## Web App screenshots
 
-<img width="1189" height="691" alt="Screenshot 2026-08-02 at 3 43 31 AM" src="https://github.com/user-attachments/assets/7183419e-20c5-43fc-bba3-1ec94686738c" />
+The images live in [`docs/screenshots/`](docs/screenshots/). To re-capture all 11, start the app with `make run`, then run `make screenshots` in a second terminal. It makes real OpenAI calls and overwrites the files in place.
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br>
-<img width="1417" height="684" alt="Screenshot 2026-08-02 at 1 20 43 AM" src="https://github.com/user-attachments/assets/32cdb963-e279-41ce-8bae-3da0fe39135f" />
+**Sign-in page (one static demo account)**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br>
-<img width="1403" height="658" alt="Screenshot 2026-08-02 at 1 20 17 AM" src="https://github.com/user-attachments/assets/baaff3d7-4b35-4d84-b67f-89851f580e95" />
+<img src="docs/screenshots/01-sign-in.png" alt="Sign-in page (one static demo account)" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br>
-<img width="1167" height="588" alt="Screenshot 2026-08-02 at 1 19 39 AM" src="https://github.com/user-attachments/assets/1e1befea-5a1f-42cb-b97d-a0d49540c111" />
+**Home: the four demos in the side panel**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br>
-<img width="1163" height="512" alt="Screenshot 2026-08-02 at 1 19 51 AM" src="https://github.com/user-attachments/assets/40281154-522c-44dc-b039-800a27bb897f" />
+<img src="docs/screenshots/02-home.png" alt="Home: the four demos in the side panel" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br>
-<img width="1403" height="699" alt="Screenshot 2026-08-02 at 1 21 14 AM" src="https://github.com/user-attachments/assets/12c608e7-300d-46a5-91f6-26c1f80b2e8c" />
+**Research Analyst: question entered**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br>
-<img width="1174" height="471" alt="Screenshot 2026-08-02 at 1 21 36 AM" src="https://github.com/user-attachments/assets/56ba05b6-8d2e-438b-829a-d2327b226ed3" />
+<img src="docs/screenshots/03-research-question.png" alt="Research Analyst: question entered" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br>
-<img width="1416" height="691" alt="Screenshot 2026-08-02 at 3 37 03 AM" src="https://github.com/user-attachments/assets/761eb783-04d5-4665-85f0-2169b6a9b8ed" />
+**Research Analyst: live progress log while sub-topics run in parallel**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br>
-<img width="1181" height="695" alt="Screenshot 2026-08-02 at 3 38 19 AM" src="https://github.com/user-attachments/assets/3d26793c-c893-4c3c-83b0-6e9a52c3cbdb" />
+<img src="docs/screenshots/04-research-progress.png" alt="Research Analyst: live progress log while sub-topics run in parallel" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br>
-<img width="1400" height="692" alt="Screenshot 2026-08-02 at 4 00 34 AM" src="https://github.com/user-attachments/assets/1f19f97f-0621-4470-881a-89c00222b005" />
+**Research Analyst: draft waiting for compliance sign-off (Approve or Annotate & finalize)**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br>
-<img width="1176" height="678" alt="Screenshot 2026-08-02 at 4 01 01 AM" src="https://github.com/user-attachments/assets/d2189387-575b-4cf2-a25c-daf7ac8bfe81" />
+<img src="docs/screenshots/05-research-pending-review.png" alt="Research Analyst: draft waiting for compliance sign-off (Approve or Annotate & finalize)" width="100%" />
+
+**Research Analyst: report after approval, marked final**
+
+<img src="docs/screenshots/06-research-approved.png" alt="Research Analyst: report after approval, marked final" width="100%" />
+
+**Support Triage Copilot: customer account and inbound ticket**
+
+<img src="docs/screenshots/07-triage-ticket.png" alt="Support Triage Copilot: customer account and inbound ticket" width="100%" />
+
+**Support Triage Copilot: escalate decision and the tool calls the agent made**
+
+<img src="docs/screenshots/08-triage-decision.png" alt="Support Triage Copilot: escalate decision and the tool calls the agent made" width="100%" />
+
+**Code Review Assistant: Python sample diff loaded**
+
+<img src="docs/screenshots/09-review-diff.png" alt="Code Review Assistant: Python sample diff loaded" width="100%" />
+
+**Code Review Assistant: verdict, usage budget and specialist comments**
+
+<img src="docs/screenshots/10-review-verdict.png" alt="Code Review Assistant: verdict, usage budget and specialist comments" width="100%" />
+
+**Travel Itinerary Planner: streamed Lisbon itinerary with live weather**
+
+<img src="docs/screenshots/11-travel-itinerary.png" alt="Travel Itinerary Planner: streamed Lisbon itinerary with live weather" width="100%" />
 
 
 
